@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NDR Beauty | Shopping Cart</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+<style>
+
+body{
+    background:#fff9fb;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.navbar-brand{
+    font-weight:bold;
+    color:#e83e8c !important;
+}
+
+.section-title{
+    color:#d63384;
+    font-weight:bold;
+}
+
+.cart-card{
+    border:none;
+    border-radius:20px;
+    transition:.3s;
+}
+
+.cart-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.cart-card img{
+    height:120px;
+    object-fit:contain;
+    padding:10px;
+}
+
+.qty-btn{
+    width:35px;
+}
+
+.summary-box{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    position:sticky;
+    top:30px;
+}
+
+.btn-checkout{
+    background:#f34bad;
+    color:white;
+}
+
+.btn-checkout:hover{
+    background:#df2f98;
+    color:white;
+}
+
+</style>
+
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+<div class="container">
+
+<a class="navbar-brand" href="beau.html">
+NDR BEAUTY
+</a>
+
+</div>
+</nav>
+
+
+<div class="container py-5">
+
+<h2 class="section-title mb-4 animate__animated animate__fadeInDown">
+🛒 Shopping Cart
+</h2>
+
+<div class="row">
+
+
+
+<div class="col-lg-8">
+
+    <div id="cartItems"></div>
+
+</div>
+
+
+
+
+<div class="col-lg-4">
+
+<div class="summary-box">
+
+<h4 class="mb-4">
+Order Summary
+</h4>
+
+<div class="d-flex justify-content-between">
+
+<p>Subtotal</p>
+
+<p id="subtotal">₹0 </p>
+
+</div>
+
+<div class="d-flex justify-content-between">
+
+<p>Shipping</p>
+
+<p class="text-success">
+FREE
+</p>
+
+</div>
+
+<hr>
+
+<div class="d-flex justify-content-between">
+
+<h5>Total</h5>
+
+<h5 id="total">₹0</h5>
+
+</div>
+
+<a href="checkout.html"
+class="btn btn-checkout w-100 mt-4">
+
+Proceed to Checkout
+
+</a>
+
+<a href="beau.html#products"
+class="btn btn-outline-secondary w-100 mt-2">
+
+Continue Shopping
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+const cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+
+const cartContainer = document.getElementById("cartItems");
+
+let subtotal = 0;
+
+if(cartItems.length === 0){
+
+    cartContainer.innerHTML = `
+        <div class="text-center p-5 bg-white rounded shadow-sm">
+            <h3>Your cart is empty 🛒</h3>
+            <a href="beau.html#products" class="btn btn-danger mt-3">
+                Continue Shopping
+            </a>
+        </div>
+    `;
+
+    document.querySelector(".summary-box").style.display="none";
+}
+
+else{
+
+cartItems.forEach((product,index)=>{
+
+subtotal += product.price * (product.qty || 1);
+cartContainer.innerHTML += `
+
+<div class="card cart-card mb-4">
+
+<div class="row g-0 align-items-center">
+
+<div class="col-md-3">
+<img src="${product.image}" class="img-fluid">
+</div>
+
+<div class="col-md-5">
+
+<h5>${product.name}</h5>
+
+<p class="text-muted">
+${product.description}
+</p>
+
+</div>
+
+<div class="col-md-2">
+
+<div class="input-group">
+
+<button class="btn btn-outline-secondary qty-btn" onclick="decrease(${index})">-</button>
+
+<input class="form-control text-center"
+value="${product.qty || 1}"
+readonly>
+
+<button class="btn btn-outline-secondary qty-btn" onclick="increase(${index})">+</button>
+
+</div>
+
+</div>
+
+<div class="col-md-2 text-center">
+
+<h5>₹${product.price * (product.qty || 1)}</h5>
+<button class="btn btn-sm btn-outline-danger mt-2"
+onclick="removeItem(${index})">
+Remove
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("subtotal").innerHTML="₹"+subtotal;
+document.getElementById("total").innerHTML="₹"+subtotal;
+
+}
+
+function increase(i){
+
+let cart=JSON.parse(localStorage.getItem("cart"));
+
+cart[i].qty = (cart[i].qty || 1) + 1;
+localStorage.setItem("cart",JSON.stringify(cart));
+
+location.reload();
+
+}
+
+function decrease(i){
+
+let cart=JSON.parse(localStorage.getItem("cart"));
+
+cart[i].qty = cart[i].qty || 1;
+
+if(cart[i].qty > 1){
+    cart[i].qty--;
+}
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+location.reload();
+
+}
+
+function removeItem(i){
+
+let cart=JSON.parse(localStorage.getItem("cart"));
+
+cart.splice(i,1);
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+location.reload();
+
+}
+
+</script>
+</body>
+</html>
